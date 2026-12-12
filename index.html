@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0b2e" />
+  <title>A Special Surprise ❤️ — Made by Aryan</title>
+
+  <!-- Romantic Google Fonts: Great Vibes & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lightweight QR Code Generator (qrcodejs via cdnjs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --bg-plum: #1a0b2e;
+      --bg-plum-deep: #110521;
+      --bg-plum-mid: #2a114b;
+      --rose-pink: #ff758c;
+      --warm-coral: #ff7eb3;
+      --gold: #ffd700;
+      --cream: #fff5f7;
+      --glass-bg: rgba(38, 16, 68, 0.56);
+      --glass-border: rgba(255, 126, 179, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-plum);
+      color: var(--cream);
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 117, 140, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 25%, rgba(255, 215, 0, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(255, 126, 179, 0.18) 0%, transparent 55%),
+        linear-gradient(165deg, var(--bg-plum-deep) 0%, var(--bg-plum) 48%, var(--bg-plum-mid) 100%);
+      color: var(--cream);
+      position: relative;
+    }
+
+    /* Fullscreen Animated Canvas (Stars, Floating Hearts, Petals & Sparkles) */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Soft CSS Aurora Orbs */
+    .nebula-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: orbDrift 14s ease-in-out infinite alternate;
+    }
+
+    .nebula-orb.one {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255, 117, 140, 0.38), transparent 70%);
+      top: -60px;
+      left: -70px;
+    }
+
+    .nebula-orb.two {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(255, 126, 179, 0.3), transparent 70%);
+      bottom: -80px;
+      right: -80px;
+      animation-delay: -6s;
+    }
+
+    @keyframes orbDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, 28px) scale(1.12); }
+    }
+
+    /* Main Wrapper */
+    .app-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 100dvh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Typography Helpers */
+    .cursive {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    /* ============================================================
+       STATE 1: QR LANDING SCREEN
+    ============================================================ */
+    #qrLandingScreen {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      text-align: center;
+      animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .qr-hero {
+      margin: auto 0;
+      width: 100%;
+      max-width: 420px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 32px;
+      padding: 32px 24px 28px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 20px 60px rgba(8, 2, 18, 0.65),
+        0 0 40px rgba(255, 117, 140, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .qr-hero::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 34px;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.45), rgba(255, 117, 140, 0.45), rgba(255, 126, 179, 0.25));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .landing-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.32);
+      margin-bottom: 14px;
+    }
+
+    .landing-title {
+      font-size: clamp(2.4rem, 9vw, 3.2rem);
+      line-height: 1.1;
+      color: var(--cream);
+      text-shadow: 0 0 22px rgba(255, 117, 140, 0.55);
+      margin-bottom: 8px;
+    }
+
+    .landing-subtitle {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: rgba(255, 245, 247, 0.8);
+      max-width: 310px;
+      margin: 0 auto 24px;
+      font-weight: 300;
+    }
+
+    /* Heart-Framed QR Container */
+    .heart-qr-stage {
+      position: relative;
+      width: 280px;
+      height: 274px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .heart-qr-aura {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 117, 140, 0.35), rgba(255, 215, 0, 0.12) 55%, transparent 72%);
+      filter: blur(18px);
+      animation: pulseGlow 3.2s ease-in-out infinite;
+    }
+
+    .heart-frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 14px rgba(255, 117, 140, 0.5));
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    .qr-inner-box {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 20px;
+      background: var(--cream);
+      box-shadow:
+        0 10px 28px rgba(17, 5, 33, 0.55),
+        0 0 0 3px rgba(255, 215, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    #qrcode {
+      width: 164px;
+      height: 164px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qrcode img,
+    #qrcode canvas {
+      display: block;
+      width: 164px !important;
+      height: 164px !important;
+      border-radius: 8px;
+    }
+
+    .qr-fallback {
+      font-size: 0.78rem;
+      color: var(--bg-plum);
+      padding: 12px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Buttons */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 500;
+      border-radius: 999px;
+      padding: 14px 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.22s ease, box-shadow 0.25s ease, background 0.25s ease;
+      min-height: 50px;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose-pink) 0%, var(--warm-coral) 100%);
+      color: var(--cream);
+      box-shadow:
+        0 8px 24px rgba(255, 117, 140, 0.42),
+        0 0 18px rgba(255, 126, 179, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 12px 30px rgba(255, 117, 140, 0.55),
+        0 0 24px rgba(255, 215, 0, 0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 245, 247, 0.08);
+      color: var(--cream);
+      border: 1px solid rgba(255, 215, 0, 0.38);
+      box-shadow: 0 4px 16px rgba(12, 4, 24, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 245, 247, 0.14);
+      border-color: var(--gold);
+    }
+
+    .btn-secondary.copied {
+      background: rgba(255, 215, 0, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Creator Branding Signature Badge */
+    .creator-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 117, 140, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: var(--cream);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      box-shadow: 0 0 20px rgba(255, 117, 140, 0.22);
+      text-shadow: 0 0 10px rgba(255, 126, 179, 0.5);
+      margin-top: 18px;
+    }
+
+    /* ============================================================
+       STATE 2: ROMANTIC SURPRISE EXPERIENCE
+    ============================================================ */
+    #surpriseScreen {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+    }
+
+    /* Floating Mute / Unmute Button */
+    #muteToggle {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: 16px;
+      z-index: 60;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 215, 0, 0.42);
+      background: rgba(34, 14, 62, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(8, 2, 18, 0.55), 0 0 16px rgba(255, 117, 140, 0.25);
+      transition: transform 0.2s ease, border-color 0.25s ease, opacity 0.4s ease;
+    }
+
+    #muteToggle:hover {
+      transform: scale(1.06);
+      border-color: var(--gold);
+    }
+
+    #muteToggle.muted {
+      color: rgba(255, 245, 247, 0.55);
+      border-color: rgba(255, 117, 140, 0.3);
+    }
+
+    /* Step 1: Gift Reveal Cover */
+    #giftCover {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(255, 117, 140, 0.2) 0%, transparent 52%),
+        linear-gradient(170deg, rgba(17, 5, 33, 0.96) 0%, rgba(26, 11, 46, 0.97) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #giftCover.fade-away {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .gift-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      opacity: 0.9;
+    }
+
+    .heart-reveal-btn {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 26px;
+      outline: none;
+      animation: heartBeatPulse 1.85s ease-in-out infinite;
+    }
+
+    .heart-reveal-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      animation: ringExpand 2.2s ease-out infinite;
+    }
+
+    .heart-reveal-ring.second {
+      animation-delay: 1.1s;
+    }
+
+    @keyframes ringExpand {
+      0% { transform: scale(0.82); opacity: 0.75; }
+      100% { transform: scale(1.48); opacity: 0; }
+    }
+
+    @keyframes heartBeatPulse {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.1); }
+      30% { transform: scale(0.98); }
+      45% { transform: scale(1.08); }
+      70% { transform: scale(1); }
+    }
+
+    .heart-reveal-svg {
+      width: 138px;
+      height: 138px;
+      filter: drop-shadow(0 0 28px rgba(255, 117, 140, 0.78)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
+    }
+
+    .gift-prompt-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 7.8vw, 2.75rem);
+      color: var(--cream);
+      line-height: 1.2;
+      max-width: 340px;
+      text-shadow: 0 0 22px rgba(255, 117, 140, 0.65);
+      margin-bottom: 12px;
+    }
+
+    .gift-subhint {
+      font-size: 0.82rem;
+      color: rgba(255, 245, 247, 0.68);
+      font-weight: 300;
+    }
+
+    /* Step 2 & 3: Story Journey */
+    #storyJourney {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 18px 80px;
+      opacity: 0;
+      transition: opacity 1s ease 0.25s;
+    }
+
+    #storyJourney.active {
+      opacity: 1;
+    }
+
+    /* Sticky Cute Cartoon Characters Stage */
+    .chibi-stage-wrap {
+      position: sticky;
+      top: max(14px, env(safe-area-inset-top));
+      z-index: 20;
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .chibi-stage-wrap.docked-hidden {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.92);
+    }
+
+    .chibi-stage {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      padding: 8px 12px 2px;
+      border-radius: 26px;
+      background: rgba(26, 11, 46, 0.64);
+      border: 1px solid rgba(255, 126, 179, 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 34px rgba(10, 3, 20, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .chibi-duo-svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* SVG Character Animations */
+    .char-bunny {
+      animation: chibiBounce 2.8s ease-in-out infinite;
+      transform-origin: 95px 125px;
+    }
+
+    .char-bear {
+      animation: chibiBounce 2.8s ease-in-out infinite 0.5s;
+      transform-origin: 225px 125px;
+    }
+
+    .balloon-group {
+      animation: balloonSway 3.4s ease-in-out infinite;
+      transform-origin: 55px 98px;
+    }
+
+    .wand-arm {
+      animation: wandWave 2.6s ease-in-out infinite;
+      transform-origin: 204px 105px;
+    }
+
+    .wand-arm.casting {
+      animation: wandCast 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wand-star {
+      animation: starTwinkle 1.6s ease-in-out infinite;
+      transform-origin: 274px 48px;
+    }
+
+    @keyframes chibiBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes balloonSway {
+      0%, 100% { transform: rotate(-4deg) translateY(0px); }
+      50% { transform: rotate(5deg) translateY(-5px); }
+    }
+
+    @keyframes wandWave {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(7deg); }
+    }
+
+    @keyframes wandCast {
+      0% { transform: rotate(0deg); }
+      35% { transform: rotate(-18deg) scale(1.04); }
+      75% { transform: rotate(16deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.92; }
+      50% { transform: scale(1.22) rotate(18deg); opacity: 1; }
+    }
+
+    /* Scroll Prompt */
+    .scroll-guide {
+      text-align: center;
+      margin: 26px auto 18vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 245, 247, 0.78);
+      font-size: 0.86rem;
+      letter-spacing: 0.4px;
+    }
+
+    .scroll-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      animation: arrowBob 1.7s ease-in-out infinite;
+    }
+
+    @keyframes arrowBob {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
+
+    /* Romantic Message Cards */
+    .messages-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 30vh;
+      padding: 4vh 0 22vh;
+    }
+
+    .message-card {
+      position: relative;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow:
+        0 18px 46px rgba(8, 2, 18, 0.5),
+        0 0 28px rgba(255, 117, 140, 0.12);
+      opacity: 0;
+      transform: translateY(48px) scale(0.96);
+      transition:
+        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.95s ease;
+    }
+
+    .message-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      box-shadow:
+        0 22px 54px rgba(8, 2, 18, 0.58),
+        0 0 36px rgba(255, 117, 140, 0.24),
+        inset 0 1px 0 rgba(255, 215, 0, 0.16);
+    }
+
+    .message-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 117, 140, 0.28), rgba(255, 215, 0, 0.2));
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .message-text {
+      font-size: clamp(1.12rem, 4.3vw, 1.38rem);
+      line-height: 1.7;
+      font-weight: 400;
+      color: var(--cream);
+      text-shadow: 0 2px 14px rgba(17, 5, 33, 0.8);
+    }
+
+    .message-text.highlight {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 7vw, 2.7rem);
+      line-height: 1.3;
+      color: #ffe3ec;
+      text-shadow: 0 0 22px rgba(255, 117, 140, 0.6);
+    }
+
+    /* ============================================================
+       STEP 4: GRAND FINALE
+    ============================================================ */
+    .finale-section {
+      min-height: 82dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 20px max(44px, env(safe-area-inset-bottom));
+      opacity: 0;
+      transform: translateY(40px) scale(0.96);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .finale-section.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .finale-illustration {
+      width: 100%;
+      max-width: 330px;
+      margin: 0 auto 14px;
+      position: relative;
+    }
+
+    .finale-glow-backdrop {
+      position: absolute;
+      inset: 14% 12%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 117, 140, 0.42), rgba(255, 215, 0, 0.16) 55%, transparent 74%);
+      filter: blur(24px);
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    .finale-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .giant-heart-group {
+      animation: heartBeatPulse 1.65s ease-in-out infinite;
+      transform-origin: 170px 105px;
+    }
+
+    .finale-love-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.85rem, 11vw, 4.1rem);
+      line-height: 1.18;
+      color: var(--cream);
+      text-shadow:
+        0 0 18px rgba(255, 117, 140, 0.85),
+        0 0 38px rgba(255, 126, 179, 0.65),
+        0 0 56px rgba(255, 215, 0, 0.35);
+      animation: textHeartbeat 1.65s ease-in-out infinite;
+      margin-bottom: 14px;
+    }
+
+    @keyframes textHeartbeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.06); }
+      35% { transform: scale(0.99); }
+      50% { transform: scale(1.045); }
+    }
+
+    .finale-signature {
+      margin-top: 4px;
+      margin-bottom: 28px;
+      font-size: 0.98rem;
+      padding: 10px 22px;
+    }
+
+    .replay-btn {
+      min-width: 210px;
+      box-shadow: 0 10px 28px rgba(255, 117, 140, 0.44);
+    }
+
+    /* Utility Animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.68; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background Orbs & Animated Canvas -->
+  <div class="nebula-orb one" aria-hidden="true"></div>
+  <div class="nebula-orb two" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <main class="app-layer">
+    <!-- ==========================================================
+         STATE 1: QR LANDING SCREEN (Default without ?surprise=true)
+    =========================================================== -->
+    <section id="qrLandingScreen" aria-label="QR Code Surprise Landing">
+      <div class="qr-hero">
+        <div class="landing-pill">✨ Secret Love Note</div>
+        <h1 class="cursive landing-title">A Little Magic Awaits</h1>
+        <p class="landing-subtitle">
+          Scan this glowing heart QR code with your phone camera to unlock a romantic surprise made just for you.
+        </p>
+
+        <!-- Glowing Heart-Framed QR Code -->
+        <div class="heart-qr-stage">
+          <div class="heart-qr-aura" aria-hidden="true"></div>
+
+          <!-- Decorative Glowing Heart Frame SVG -->
+          <svg class="heart-frame-svg" viewBox="0 0 280 274" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="qrHeartGrad" x1="20" y1="10" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff758c" />
+                <stop offset="50%" stop-color="#ff7eb3" />
+                <stop offset="100%" stop-color="#ffd700" />
+              </linearGradient>
+            </defs>
+            <!-- Outer glowing heart silhouette -->
+            <path
+              d="M140 264 C140 264 14 186 14 92 C14 44 52 14 92 14 C118 14 134 29 140 44 C146 29 162 14 188 14 C228 14 266 44 266 92 C266 186 140 264 140 264 Z"
+              fill="rgba(36, 14, 66, 0.52)"
+              stroke="url(#qrHeartGrad)"
+              stroke-width="3.2"
+            />
+            <!-- Inner golden dotted accent -->
+            <path
+              d="M140 250 C140 250 26 178 26 93 C26 52 58 26 92 26 C115 26 131 40 140 54 C149 40 165 26 188 26 C222 26 254 52 254 93 C254 178 140 250 140 250 Z"
+              stroke="rgba(255, 215, 0, 0.35)"
+              stroke-width="1.4"
+              stroke-dasharray="4 5"
+            />
+            <!-- Cute Gold Sparkles -->
+            <path d="M40 34 L43 42 L51 45 L43 48 L40 56 L37 48 L29 45 L37 42 Z" fill="#ffd700" opacity="0.9" />
+            <path d="M242 36 L244.5 42 L250.5 44.5 L244.5 47 L242 53 L239.5 47 L233.5 44.5 L239.5 42 Z" fill="#ffd700" opacity="0.85" />
+            <path d="M140 15 C140 15 147 6 153 11 C159 16 151 26 140 33 C129 26 121 16 127 11 C133 6 140 15 140 15 Z" fill="#ff758c" />
+          </svg>
+
+          <!-- Scannable QR Code Container -->
+          <div class="qr-inner-box">
+            <div id="qrcode" aria-label="Scannable QR code for the romantic surprise"></div>
+          </div>
+        </div>
+
+        <div class="btn-stack">
+          <button type="button" id="previewBtn" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            Tap to Preview Surprise
+          </button>
+
+          <button type="button" id="copyLinkBtn" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="copyLinkLabel">Copy Link</span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="creator-badge" aria-label="Creator credit">
+        Made by Aryan ❤️
+      </footer>
+    </section>
+
+    <!-- ==========================================================
+         STATE 2: ROMANTIC ANIMATION EXPERIENCE
+    =========================================================== -->
+    <section id="surpriseScreen" class="hidden" aria-label="Romantic Surprise Experience">
+      <!-- Floating Mute/Unmute Button -->
+      <button
+        type="button"
+        id="muteToggle"
+        class="hidden"
+        aria-label="Mute or unmute background music"
+        title="Mute / Unmute"
+      >
+        <svg id="iconSoundOn" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="rgba(255,117,140,0.35)" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg id="iconSoundOff" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </button>
+
+      <!-- Step 1: Gift Reveal & Music Trigger Cover -->
+      <div id="giftCover" role="dialog" aria-modal="true" aria-label="Tap heart to open message">
+        <div class="gift-eyebrow">✨ You received something special ✨</div>
+
+        <button type="button" id="openHeartBtn" class="heart-reveal-btn" aria-label="Tap the heart to open your message">
+          <span class="heart-reveal-ring" aria-hidden="true"></span>
+          <span class="heart-reveal-ring second" aria-hidden="true"></span>
+          <svg class="heart-reveal-svg" viewBox="0 0 120 112" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="heartBtnGrad" x1="12" y1="8" x2="108" y2="104" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff758c" />
+                <stop offset="55%" stop-color="#ff7eb3" />
+                <stop offset="100%" stop-color="#ffd700" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M60 104 C60 104 8 72 8 34 C8 16 22 4 38 4 C49 4 56 11 60 19 C64 11 71 4 82 4 C98 4 112 16 112 34 C112 72 60 104 60 104 Z"
+              fill="url(#heartBtnGrad)"
+              stroke="#fff5f7"
+              stroke-width="2.2"
+            />
+            <!-- Gloss highlight -->
+            <path
+              d="M27 24 C23 28 21 35 23 41"
+              stroke="rgba(255,255,255,0.65)"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <p class="gift-prompt-text">Tap the heart to open your message ❤️</p>
+        <p class="gift-subhint">Best experienced with sound on</p>
+      </div>
+
+      <!-- Step 2, 3, 4: Scrolling Cute Chibi Story & Finale -->
+      <div id="storyJourney">
+        <!-- Step 2: Cute Cartoon Chibi Characters (Sticky Animated Guide) -->
+        <div id="chibiStageWrap" class="chibi-stage-wrap">
+          <div class="chibi-stage">
+            <svg class="chibi-duo-svg" viewBox="0 0 320 158" fill="none" aria-label="Cute cartoon bunny and bear holding heart balloons and a magic wand">
+              <defs>
+                <linearGradient id="balloonRose" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff758c" />
+                  <stop offset="100%" stop-color="#ff4d79" />
+                </linearGradient>
+                <linearGradient id="balloonCoral" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff9ec4" />
+                  <stop offset="100%" stop-color="#ff7eb3" />
+                </linearGradient>
+                <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff099" />
+                  <stop offset="100%" stop-color="#ffd700" />
+                </linearGradient>
+              </defs>
+
+              <!-- Floating Heart Balloons held by Chibi Bunny -->
+              <g class="balloon-group">
+                <!-- Balloon Strings -->
+                <path d="M35 50 Q42 74 58 98" stroke="rgba(255, 245, 247, 0.7)" stroke-width="1.5" fill="none" />
+                <path d="M62 38 Q59 68 58 98" stroke="rgba(255, 215, 0, 0.75)" stroke-width="1.5" fill="none" />
+                <!-- Heart Balloon 1 -->
+                <path d="M35 52 C35 52 17 40 17 26 C17 19 22 14 28 14 C32 14 34 16 35 19 C36 16 38 14 42 14 C48 14 53 19 53 26 C53 40 35 52 35 52 Z" fill="url(#balloonRose)" stroke="#fff5f7" stroke-width="1.2" />
+                <ellipse cx="26" cy="23" rx="3.2" ry="1.8" transform="rotate(-30 26 23)" fill="rgba(255,255,255,0.6)" />
+                <!-- Heart Balloon 2 -->
+                <path d="M62 40 C62 40 46 30 46 18 C46 12 50 8 55 8 C59 8 61 10 62 12 C63 10 65 8 69 8 C74 8 78 12 78 18 C78 30 62 40 62 40 Z" fill="url(#balloonCoral)" stroke="#fff5f7" stroke-width="1.2" />
+                <ellipse cx="54" cy="15" rx="2.8" ry="1.5" transform="rotate(-30 54 15)" fill="rgba(255,255,255,0.65)" />
+              </g>
+
+              <!-- CHIBI BUNNY (Left) -->
+              <g id="chibiBunnyShift">
+                <g id="chibiBunny" class="char-bunny">
+                <!-- Shadow -->
+                <ellipse cx="96" cy="146" rx="26" ry="5" fill="rgba(10, 2, 20, 0.45)" />
+                <!-- Bunny Ears -->
+                <ellipse cx="81" cy="48" rx="9" ry="23" transform="rotate(-10 81 48)" fill="#fff5f7" stroke="#f3d6e2" stroke-width="1.5" />
+                <ellipse cx="81" cy="50" rx="4.5" ry="15" transform="rotate(-10 81 50)" fill="#ff9eb8" />
+                <ellipse cx="111" cy="48" rx="9" ry="23" transform="rotate(10 111 48)" fill="#fff5f7" stroke="#f3d6e2" stroke-width="1.5" />
+                <ellipse cx="111" cy="50" rx="4.5" ry="15" transform="rotate(10 111 50)" fill="#ff9eb8" />
+                <!-- Body -->
+                <rect x="74" y="102" width="44" height="38" rx="20" fill="#ffeaf0" stroke="#f3d6e2" stroke-width="1.5" />
+                <!-- Little Pink Dress/Ribbon -->
+                <path d="M76 116 Q96 122 116 116 L118 134 Q96 142 74 134 Z" fill="#ff758c" />
+                <circle cx="96" cy="116" r="4" fill="#ffd700" />
+                <!-- Feet -->
+                <ellipse cx="84" cy="142" rx="8" ry="5" fill="#fff5f7" />
+                <ellipse cx="108" cy="142" rx="8" ry="5" fill="#fff5f7" />
+                <!-- Left Arm holding balloon string -->
+                <path d="M76 112 Q62 108 58 98" stroke="#fff5f7" stroke-width="9" stroke-linecap="round" />
+                <!-- Right Arm -->
+                <path d="M116 112 Q125 118 122 125" stroke="#fff5f7" stroke-width="8" stroke-linecap="round" />
+                <!-- Head -->
+                <ellipse cx="96" cy="84" rx="28" ry="24" fill="#fff5f7" stroke="#f3d6e2" stroke-width="1.5" />
+                <!-- Rosy Cheeks -->
+                <ellipse cx="77" cy="89" rx="5.5" ry="3.2" fill="#ff758c" opacity="0.55" />
+                <ellipse cx="115" cy="89" rx="5.5" ry="3.2" fill="#ff758c" opacity="0.55" />
+                <!-- Kawaii Eyes -->
+                <circle cx="84" cy="82" r="4.2" fill="#2c1338" />
+                <circle cx="85.4" cy="80.5" r="1.5" fill="#ffffff" />
+                <circle cx="108" cy="82" r="4.2" fill="#2c1338" />
+                <circle cx="109.4" cy="80.5" r="1.5" fill="#ffffff" />
+                <!-- Cute Nose & Smile -->
+                <ellipse cx="96" cy="86" rx="2.4" ry="1.6" fill="#ff758c" />
+                <path d="M92 90 Q96 93.5 100 90" stroke="#2c1338" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                </g>
+              </g>
+
+              <!-- Floating Mini Heart Between Them -->
+              <path
+                d="M160 88 C160 88 150 81 150 74 C150 70 153 67 156.5 67 C158.5 67 159.6 68.2 160 69.4 C160.4 68.2 161.5 67 163.5 67 C167 67 170 70 170 74 C170 81 160 88 160 88 Z"
+                fill="#ff7eb3"
+                opacity="0.9"
+              />
+
+              <!-- CHIBI BEAR (Right) with Magic Wand -->
+              <g id="chibiBearShift">
+                <g id="chibiBear" class="char-bear">
+                <!-- Shadow -->
+                <ellipse cx="224" cy="146" rx="27" ry="5" fill="rgba(10, 2, 20, 0.45)" />
+                <!-- Round Bear Ears -->
+                <circle cx="201" cy="60" r="10.5" fill="#e6b89c" stroke="#c89476" stroke-width="1.5" />
+                <circle cx="201" cy="60" r="5.5" fill="#ff9eb8" />
+                <circle cx="247" cy="60" r="10.5" fill="#e6b89c" stroke="#c89476" stroke-width="1.5" />
+                <circle cx="247" cy="60" r="5.5" fill="#ff9eb8" />
+                <!-- Body -->
+                <rect x="200" y="102" width="48" height="39" rx="22" fill="#e6b89c" stroke="#c89476" stroke-width="1.5" />
+                <!-- Belly & Scarf -->
+                <ellipse cx="224" cy="124" rx="14" ry="11" fill="#fff0e5" />
+                <path d="M203 108 Q224 116 245 108 L244 115 Q224 122 204 115 Z" fill="#ff7eb3" />
+                <!-- Feet -->
+                <ellipse cx="211" cy="142" rx="8.5" ry="5" fill="#e6b89c" />
+                <ellipse cx="237" cy="142" rx="8.5" ry="5" fill="#e6b89c" />
+                <!-- Left Arm -->
+                <path d="M202 114 Q192 120 196 126" stroke="#e6b89c" stroke-width="8.5" stroke-linecap="round" />
+
+                <!-- Right Arm + Magic Wand -->
+                <g id="wandArm" class="wand-arm">
+                  <path d="M245 113 Q257 104 261 95" stroke="#e6b89c" stroke-width="8.5" stroke-linecap="round" />
+                  <!-- Wand Stick -->
+                  <line x1="259" y1="98" x2="274" y2="52" stroke="#ffd700" stroke-width="3.2" stroke-linecap="round" />
+                  <!-- Wand Glowing Star -->
+                  <g class="wand-star">
+                    <path
+                      d="M274 36 L278 46 L289 47 L280 54 L283 64 L274 58 L265 64 L268 54 L259 47 L270 46 Z"
+                      fill="url(#goldStar)"
+                      stroke="#fff5f7"
+                      stroke-width="1"
+                    />
+                    <circle cx="291" cy="36" r="2.2" fill="#ffd700" />
+                    <circle cx="258" cy="39" r="1.8" fill="#ff758c" />
+                  </g>
+                </g>
+
+                <!-- Head -->
+                <ellipse cx="224" cy="83" rx="29" ry="25" fill="#e6b89c" stroke="#c89476" stroke-width="1.5" />
+                <!-- Muzzle -->
+                <ellipse cx="224" cy="89" rx="10" ry="7.5" fill="#fff0e5" />
+                <!-- Rosy Cheeks -->
+                <ellipse cx="204" cy="88" rx="5.5" ry="3.2" fill="#ff758c" opacity="0.55" />
+                <ellipse cx="244" cy="88" rx="5.5" ry="3.2" fill="#ff758c" opacity="0.55" />
+                <!-- Kawaii Eyes -->
+                <circle cx="212" cy="80" r="4.2" fill="#2c1338" />
+                <circle cx="213.4" cy="78.5" r="1.5" fill="#ffffff" />
+                <circle cx="236" cy="80" r="4.2" fill="#2c1338" />
+                <circle cx="237.4" cy="78.5" r="1.5" fill="#ffffff" />
+                <!-- Bear Nose & Smile -->
+                <ellipse cx="224" cy="85.5" rx="3" ry="2" fill="#4b2538" />
+                <path d="M220 90 Q224 93.5 228 90" stroke="#4b2538" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Gentle Scroll Hint -->
+        <div class="scroll-guide" id="scrollGuide">
+          <span>Scroll down slowly</span>
+          <div class="scroll-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Step 3: Slow Scrolling Romantic Messages -->
+        <div class="messages-flow">
+          <article class="message-card" data-step="1">
+            <div class="message-step-badge">1</div>
+            <p class="message-text">Wait a second... take a deep breath ✨</p>
+          </article>
+
+          <article class="message-card" data-step="2">
+            <div class="message-step-badge">2</div>
+            <p class="message-text">Out of billions of people in this entire world...</p>
+          </article>
+
+          <article class="message-card" data-step="3">
+            <div class="message-step-badge">3</div>
+            <p class="message-text highlight">To me, you are the most beautiful girl in the universe. 🌸</p>
+          </article>
+
+          <article class="message-card" data-step="4">
+            <div class="message-step-badge">4</div>
+            <p class="message-text">
+              Your smile brightens my darkest days, and your presence makes everything feel magical.
+            </p>
+          </article>
+
+          <article class="message-card" data-step="5">
+            <div class="message-step-badge">5</div>
+            <p class="message-text">
+              Every little moment with you feels like my favorite dream come true.
+            </p>
+          </article>
+        </div>
+
+        <!-- Step 4: Grand Finale ("I Love You" & Signature) -->
+        <section id="finaleSection" class="finale-section" aria-label="Grand Finale">
+          <div class="finale-illustration">
+            <div class="finale-glow-backdrop" aria-hidden="true"></div>
+            <svg class="finale-svg" viewBox="0 0 340 230" fill="none" aria-label="Cartoon bunny and bear hugging together holding a giant glowing heart">
+              <defs>
+                <linearGradient id="giantHeartGrad" x1="110" y1="32" x2="230" y2="162" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ff758c" />
+                  <stop offset="50%" stop-color="#ff7eb3" />
+                  <stop offset="100%" stop-color="#ffd700" />
+                </linearGradient>
+              </defs>
+
+              <!-- Sparkles & Petals around Finale -->
+              <path d="M46 58 L49 66 L57 69 L49 72 L46 80 L43 72 L35 69 L43 66 Z" fill="#ffd700" />
+              <path d="M294 52 L297 60 L305 63 L297 66 L294 74 L291 66 L283 63 L291 60 Z" fill="#ffd700" />
+              <circle cx="72" cy="34" r="3" fill="#ff7eb3" />
+              <circle cx="268" cy="30" r="3" fill="#ff758c" />
+
+              <!-- Giant Glowing Heart Held Together -->
+              <g class="giant-heart-group">
+                <path
+                  d="M170 156 C170 156 102 114 102 66 C102 44 119 28 140 28 C154 28 164 36 170 46 C176 36 186 28 200 28 C221 28 238 44 238 66 C238 114 170 156 170 156 Z"
+                  fill="url(#giantHeartGrad)"
+                  stroke="#fff5f7"
+                  stroke-width="2.5"
+                />
+                <path
+                  d="M126 54 C121 59 119 67 121 75"
+                  stroke="rgba(255,255,255,0.7)"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+              </g>
+
+              <!-- Ground shadow -->
+              <ellipse cx="170" cy="214" rx="95" ry="9" fill="rgba(10, 2, 20, 0.5)" />
+
+              <!-- Chibi Bunny (Closer, Left) -->
+              <g>
+                <ellipse cx="102" cy="108" rx="9" ry="22" transform="rotate(-12 102 108)" fill="#fff5f7" stroke="#f3d6e2" stroke-width="1.5" />
+                <ellipse cx="102" cy="110" rx="4.5" ry="14" transform="rotate(-12 102 110)" fill="#ff9eb8" />
+                <ellipse cx="132" cy="108" rx="9" ry="22" transform="rotate(12 132 108)" fill="#fff5f7" stroke="#f3d6e2" stroke-width="1.5" />
+                <ellipse cx="132" cy="110" rx="4.5" ry="14" transform="rotate(12 132 110)" fill="#ff9eb8" />
+                <rect x="96" y="160" width="44" height="44" rx="20" fill="#ffeaf0" stroke="#f3d6e2" stroke-width="1.5" />
+                <path d="M98 176 Q118 182 138 176 L140 198 Q118 206 96 198 Z" fill="#ff758c" />
+                <ellipse cx="106" cy="208" rx="8.5" ry="5" fill="#fff5f7" />
+                <ellipse cx="130" cy="208" rx="8.5" ry="5" fill="#fff5f7" />
+                <!-- Arm holding giant heart -->
+                <path d="M136 168 Q150 148 145 130" stroke="#fff5f7" stroke-width="9" stroke-linecap="round" />
+                <ellipse cx="118" cy="144" rx="28" ry="24" fill="#fff5f7" stroke="#f3d6e2" stroke-width="1.5" />
+                <ellipse cx="99" cy="149" rx="5.5" ry="3.2" fill="#ff758c" opacity="0.6" />
+                <ellipse cx="137" cy="149" rx="5.5" ry="3.2" fill="#ff758c" opacity="0.6" />
+                <!-- Happy closed eyes -->
+                <path d="M103 142 Q107 137 111 142" stroke="#2c1338" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                <path d="M125 142 Q129 137 133 142" stroke="#2c1338" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                <ellipse cx="118" cy="146" rx="2.4" ry="1.6" fill="#ff758c" />
+                <path d="M114 150 Q118 154 122 150" stroke="#2c1338" stroke-width="1.6" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- Chibi Bear (Closer, Right) -->
+              <g>
+                <circle cx="199" cy="120" r="10.5" fill="#e6b89c" stroke="#c89476" stroke-width="1.5" />
+                <circle cx="199" cy="120" r="5.5" fill="#ff9eb8" />
+                <circle cx="245" cy="120" r="10.5" fill="#e6b89c" stroke="#c89476" stroke-width="1.5" />
+                <circle cx="245" cy="120" r="5.5" fill="#ff9eb8" />
+                <rect x="198" y="160" width="48" height="44" rx="22" fill="#e6b89c" stroke="#c89476" stroke-width="1.5" />
+                <ellipse cx="222" cy="184" rx="14" ry="11" fill="#fff0e5" />
+                <path d="M201 167 Q222 175 243 167 L242 174 Q222 181 202 174 Z" fill="#ff7eb3" />
+                <ellipse cx="209" cy="208" rx="8.5" ry="5" fill="#e6b89c" />
+                <ellipse cx="235" cy="208" rx="8.5" ry="5" fill="#e6b89c" />
+                <!-- Arm holding giant heart -->
+                <path d="M202 168 Q190 148 195 130" stroke="#e6b89c" stroke-width="9" stroke-linecap="round" />
+                <ellipse cx="222" cy="143" rx="29" ry="25" fill="#e6b89c" stroke="#c89476" stroke-width="1.5" />
+                <ellipse cx="222" cy="149" rx="10" ry="7.5" fill="#fff0e5" />
+                <ellipse cx="202" cy="148" rx="5.5" ry="3.2" fill="#ff758c" opacity="0.6" />
+                <ellipse cx="242" cy="148" rx="5.5" ry="3.2" fill="#ff758c" opacity="0.6" />
+                <!-- Happy closed eyes -->
+                <path d="M207 140 Q211 135 215 140" stroke="#2c1338" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                <path d="M229 140 Q233 135 237 140" stroke="#2c1338" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                <ellipse cx="222" cy="145.5" rx="3" ry="2" fill="#4b2538" />
+                <path d="M218 150 Q222 154 226 150" stroke="#4b2538" stroke-width="1.6" stroke-linecap="round" fill="none" />
+              </g>
+            </svg>
+          </div>
+
+          <h2 class="finale-love-title">I Love You Forever ❤️</h2>
+          <div class="creator-badge finale-signature">— Made by Aryan ❤️</div>
+
+          <button type="button" id="replayBtn" class="btn btn-primary replay-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+            Replay Surprise
+          </button>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. AMBIENT CANVAS: TWINKLING STARS, FLOATING HEARTS, PETALS & SPARKLES
+      // ============================================================
+      const canvas = document.getElementById('ambientCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+
+      const stars = [];
+      const bgHearts = [];
+      const petals = [];
+      const sparkles = [];
+      let finalePetalShower = false;
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initAmbientParticles() {
+        stars.length = 0;
+        bgHearts.length = 0;
+
+        const starCount = Math.min(85, Math.max(42, Math.floor((width * height) / 11000)));
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.7 + Math.random() * 1.7,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.015 + Math.random() * 0.025,
+            gold: Math.random() > 0.65
+          });
+        }
+
+        const heartCount = Math.min(20, Math.max(11, Math.floor(width / 42)));
+        for (let i = 0; i < heartCount; i++) {
+          bgHearts.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: 7 + Math.random() * 12,
+            vy: 0.28 + Math.random() * 0.45,
+            swayAmp: 0.35 + Math.random() * 0.55,
+            swayPhase: Math.random() * Math.PI * 2,
+            alpha: 0.14 + Math.random() * 0.24,
+            hue: Math.random() > 0.5 ? '#ff758c' : '#ff7eb3'
+          });
+        }
+      }
+
+      function drawHeartShape(x, y, size, color, alpha, rotation = 0) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        const s = size * 0.5;
+        ctx.moveTo(0, s * 0.6);
+        ctx.bezierCurveTo(-s * 1.2, -s * 0.2, -s * 0.9, -s * 1.15, 0, -s * 0.45);
+        ctx.bezierCurveTo(s * 0.9, -s * 1.15, s * 1.2, -s * 0.2, 0, s * 0.6);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function spawnWandBurst(originX, originY, count = 16) {
+        for (let i = 0; i < count; i++) {
+          const isHeart = i % 3 === 0;
+          if (isHeart) {
+            petals.push({
+              x: originX + (Math.random() - 0.5) * 40,
+              y: originY + (Math.random() - 0.5) * 24,
+              vx: (Math.random() - 0.5) * 2.4,
+              vy: 0.9 + Math.random() * 1.8,
+              size: 8 + Math.random() * 7,
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 0.06,
+              alpha: 0.9,
+              isHeart: true,
+              color: Math.random() > 0.45 ? '#ff758c' : '#ff7eb3'
+            });
+          } else {
+            petals.push({
+              x: originX + (Math.random() - 0.5) * 46,
+              y: originY + (Math.random() - 0.5) * 26,
+              vx: (Math.random() - 0.5) * 2.2,
+              vy: 1.0 + Math.random() * 1.7,
+              size: 6 + Math.random() * 6,
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 0.08,
+              alpha: 0.88,
+              isHeart: false,
+              color: Math.random() > 0.5 ? '#ff758c' : '#ffb3c6'
+            });
+          }
+        }
+        for (let i = 0; i < 12; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 0.8 + Math.random() * 2.6;
+          sparkles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: 1.8 + Math.random() * 2.6,
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.012
+          });
+        }
+      }
+
+      function spawnFinalePetal() {
+        petals.push({
+          x: Math.random() * width,
+          y: -16,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: 1.1 + Math.random() * 1.4,
+          size: 7 + Math.random() * 7,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.05,
+          alpha: 0.85,
+          isHeart: Math.random() > 0.7,
+          color: Math.random() > 0.35 ? '#ff758c' : '#ff7eb3'
+        });
+      }
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Twinkling Stars
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          st.phase += st.speed;
+          const alpha = 0.2 + ((Math.sin(st.phase) + 1) * 0.5) * 0.72;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = st.gold ? '#ffd700' : '#fff5f7';
+          ctx.shadowColor = st.gold ? '#ffd700' : '#ff7eb3';
+          ctx.shadowBlur = st.gold ? 8 : 5;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Translucent Floating Hearts
+        for (let i = 0; i < bgHearts.length; i++) {
+          const h = bgHearts[i];
+          h.y -= h.vy;
+          h.swayPhase += 0.018;
+          h.x += Math.sin(h.swayPhase) * h.swayAmp;
+          if (h.y < -30) {
+            h.y = height + 30;
+            h.x = Math.random() * width;
+          }
+          drawHeartShape(h.x, h.y, h.size, h.hue, h.alpha);
+        }
+
+        // Continuous Petals during Finale
+        if (finalePetalShower && petals.length < 75 && Math.random() < 0.35) {
+          spawnFinalePetal();
+        }
+
+        // Falling Petals & Scattered Hearts
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.x += p.vx + Math.sin(p.y * 0.025) * 0.45;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.alpha -= 0.0022;
+
+          if (p.y > height + 30 || p.alpha <= 0.02) {
+            petals.splice(i, 1);
+            continue;
+          }
+
+          if (p.isHeart) {
+            drawHeartShape(p.x, p.y, p.size, p.color, p.alpha, Math.sin(p.rot) * 0.35);
+          } else {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 6;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size * 0.72, p.size * 0.42, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // Gold Sparkles
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const sp = sparkles[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.alpha -= sp.decay;
+          if (sp.alpha <= 0.02) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = sp.alpha;
+          ctx.fillStyle = '#ffd700';
+          ctx.shadowColor = '#ffd700';
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animateCanvas);
+      }
+
+      resizeCanvas();
+      initAmbientParticles();
+      animateCanvas();
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initAmbientParticles();
+      });
+
+      // ============================================================
+      // 2. WEB AUDIO API ROMANTIC PIANO & VIOLIN INSTRUMENTAL
+      // ============================================================
+      const musicEngine = (() => {
+        let audioCtx = null;
+        let masterGain = null;
+        let dryGain = null;
+        let wetGain = null;
+        let isPlaying = false;
+        let isMuted = false;
+        let schedulerTimer = null;
+        let stepIndex = 0;
+
+        // Tender romantic progression in F Major (66 BPM -> 8th-note = 0.454s)
+        const STEP_SEC = 0.455;
+        const bars = [
+          // Fmaj7: F3 C4 E4 A4 | Violin: A4 -> C5
+          { piano: [174.61, 261.63, 329.63, 440.00, 329.63, 261.63, 349.23, 440.00], violin: { 0: [440.00, 4], 4: [523.25, 4] } },
+          // Dm7: D3 A3 C4 F4 | Violin: F5 -> E5
+          { piano: [146.83, 220.00, 261.63, 349.23, 261.63, 220.00, 293.66, 349.23], violin: { 0: [698.46, 4], 4: [659.25, 4] } },
+          // Bbmaj7: Bb2 F3 A3 D4 | Violin: D5 -> C5
+          { piano: [116.54, 174.61, 220.00, 293.66, 220.00, 174.61, 233.08, 293.66], violin: { 0: [587.33, 5], 5: [523.25, 3] } },
+          // C7sus4 -> C7: C3 G3 Bb3 E4 | Violin: G4 -> A4 -> G4
+          { piano: [130.81, 196.00, 233.08, 349.23, 130.81, 196.00, 261.63, 329.63], violin: { 0: [392.00, 4], 4: [440.00, 2], 6: [392.00, 2] } },
+          // Fmaj7: F3 C4 E4 A4 | Violin: C5 -> D5
+          { piano: [174.61, 261.63, 329.63, 440.00, 329.63, 261.63, 349.23, 440.00], violin: { 0: [523.25, 4], 4: [587.33, 4] } },
+          // Gm7: G2 D3 F3 Bb3 | Violin: G5 -> F5
+          { piano: [98.00, 146.83, 174.61, 233.08, 174.61, 146.83, 196.00, 293.66], violin: { 0: [783.99, 4], 4: [698.46, 4] } },
+          // Bbm6/Db -> C: Bb2 F3 G3 D4 | Violin: E5 -> D5 -> C5
+          { piano: [116.54, 174.61, 220.00, 293.66, 130.81, 196.00, 261.63, 329.63], violin: { 0: [659.25, 3], 3: [587.33, 2], 5: [523.25, 3] } },
+          // Fadd9: F3 C4 G4 A4 | Violin: F5 (long gentle resolve)
+          { piano: [174.61, 261.63, 392.00, 440.00, 349.23, 261.63, 220.00, 174.61], violin: { 0: [698.46, 8] } }
+        ];
+
+        function ensureContext() {
+          if (audioCtx) return;
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+
+          audioCtx = new AudioContextClass();
+
+          const compressor = audioCtx.createDynamicsCompressor();
+          compressor.threshold.value = -16;
+          compressor.knee.value = 24;
+          compressor.ratio.value = 3;
+
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = isMuted ? 0 : 0.72;
+
+          dryGain = audioCtx.createGain();
+          dryGain.gain.value = 0.78;
+
+          wetGain = audioCtx.createGain();
+          wetGain.gain.value = 0.36;
+
+          // Warm Stereo-Feel Hall Echo Loop
+          const delayL = audioCtx.createDelay();
+          delayL.delayTime.value = 0.34;
+          const delayR = audioCtx.createDelay();
+          delayR.delayTime.value = 0.49;
+
+          const feedbackFilter = audioCtx.createBiquadFilter();
+          feedbackFilter.type = 'lowpass';
+          feedbackFilter.frequency.value = 2100;
+
+          const fbGain = audioCtx.createGain();
+          fbGain.gain.value = 0.36;
+
+          compressor.connect(dryGain);
+          dryGain.connect(masterGain);
+
+          compressor.connect(delayL);
+          delayL.connect(feedbackFilter);
+          feedbackFilter.connect(fbGain);
+          fbGain.connect(delayR);
+          delayR.connect(delayL);
+          feedbackFilter.connect(wetGain);
+          wetGain.connect(masterGain);
+
+          masterGain.connect(audioCtx.destination);
+          musicEngine._inputNode = compressor;
+        }
+
+        function playPianoNote(freq, startTime, duration = 2.1, velocity = 0.13) {
+          if (!audioCtx || !musicEngine._inputNode) return;
+
+          const noteGain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(2100, startTime);
+          filter.frequency.exponentialRampToValueAtTime(620, startTime + duration * 0.7);
+
+          const osc1 = audioCtx.createOscillator();
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, startTime);
+
+          const osc2 = audioCtx.createOscillator();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+          const harmGain = audioCtx.createGain();
+          harmGain.gain.value = 0.24;
+
+          osc1.connect(filter);
+          osc2.connect(harmGain);
+          harmGain.connect(filter);
+          filter.connect(noteGain);
+          noteGain.connect(musicEngine._inputNode);
+
+          noteGain.gain.setValueAtTime(0.0001, startTime);
+          noteGain.gain.linearRampToValueAtTime(velocity, startTime + 0.018);
+          noteGain.gain.exponentialRampToValueAtTime(velocity * 0.42, startTime + 0.45);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc1.start(startTime);
+          osc2.start(startTime);
+          osc1.stop(startTime + duration + 0.05);
+          osc2.stop(startTime + duration + 0.05);
+        }
+
+        function playViolinNote(freq, startTime, durationSteps) {
+          if (!audioCtx || !musicEngine._inputNode) return;
+          const duration = durationSteps * STEP_SEC;
+
+          const noteGain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(680, startTime);
+          filter.frequency.linearRampToValueAtTime(1450, startTime + Math.min(0.6, duration * 0.45));
+          filter.frequency.linearRampToValueAtTime(850, startTime + duration);
+
+          const oscA = audioCtx.createOscillator();
+          oscA.type = 'sawtooth';
+          oscA.frequency.setValueAtTime(freq, startTime);
+          oscA.detune.value = -5;
+
+          const oscB = audioCtx.createOscillator();
+          oscB.type = 'triangle';
+          oscB.frequency.setValueAtTime(freq, startTime);
+          oscB.detune.value = 5;
+
+          // Subtle expressive vibrato
+          const vib = audioCtx.createOscillator();
+          vib.type = 'sine';
+          vib.frequency.value = 5.1;
+          const vibGain = audioCtx.createGain();
+          vibGain.gain.setValueAtTime(0, startTime);
+          vibGain.gain.linearRampToValueAtTime(4.2, startTime + 0.45);
+
+          vib.connect(vibGain);
+          vibGain.connect(oscA.frequency);
+          vibGain.connect(oscB.frequency);
+
+          oscA.connect(filter);
+          oscB.connect(filter);
+          filter.connect(noteGain);
+          noteGain.connect(musicEngine._inputNode);
+
+          const peak = 0.075;
+          const attack = Math.min(0.55, duration * 0.35);
+          const release = Math.min(0.65, duration * 0.32);
+
+          noteGain.gain.setValueAtTime(0.0001, startTime);
+          noteGain.gain.linearRampToValueAtTime(peak, startTime + attack);
+          noteGain.gain.setValueAtTime(peak * 0.9, startTime + Math.max(attack, duration - release));
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.15);
+
+          oscA.start(startTime);
+          oscB.start(startTime);
+          vib.start(startTime);
+          oscA.stop(startTime + duration + 0.2);
+          oscB.stop(startTime + duration + 0.2);
+          vib.stop(startTime + duration + 0.2);
+        }
+
+        function scheduleStep() {
+          if (!isPlaying || !audioCtx) return;
+
+          const now = audioCtx.currentTime + 0.06;
+          const barIdx = Math.floor(stepIndex / 8) % bars.length;
+          const beatIdx = stepIndex % 8;
+          const bar = bars[barIdx];
+
+          const pianoFreq = bar.piano[beatIdx];
+          if (pianoFreq) {
+            const vel = beatIdx === 0 ? 0.16 : 0.11;
+            const dur = beatIdx === 0 ? 2.8 : 1.9;
+            playPianoNote(pianoFreq, now, dur, vel);
+          }
+
+          if (bar.violin && bar.violin[beatIdx]) {
+            const [vFreq, vSteps] = bar.violin[beatIdx];
+            playViolinNote(vFreq, now, vSteps);
+          }
+
+          stepIndex++;
+        }
+
+        return {
+          _inputNode: null,
+          start() {
+            ensureContext();
+            if (!audioCtx) return;
+            if (audioCtx.state === 'suspended') {
+              audioCtx.resume();
+            }
+            if (isPlaying) return;
+            isPlaying = true;
+            stepIndex = 0;
+            scheduleStep();
+            schedulerTimer = window.setInterval(scheduleStep, STEP_SEC * 1000);
+          },
+          restart() {
+            this.stop();
+            this.start();
+          },
+          stop() {
+            isPlaying = false;
+            if (schedulerTimer) {
+              clearInterval(schedulerTimer);
+              schedulerTimer = null;
+            }
+          },
+          toggleMute() {
+            isMuted = !isMuted;
+            if (audioCtx && masterGain) {
+              masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.72, audioCtx.currentTime, 0.06);
+            }
+            return isMuted;
+          },
+          getMuted() {
+            return isMuted;
+          }
+        };
+      })();
+
+      // ============================================================
+      // 3. APP ROUTING & STATE MANAGEMENT
+      // ============================================================
+      const qrLandingScreen = document.getElementById('qrLandingScreen');
+      const surpriseScreen = document.getElementById('surpriseScreen');
+      const qrcodeContainer = document.getElementById('qrcode');
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      const copyLinkLabel = document.getElementById('copyLinkLabel');
+      const previewBtn = document.getElementById('previewBtn');
+
+      const giftCover = document.getElementById('giftCover');
+      const openHeartBtn = document.getElementById('openHeartBtn');
+      const storyJourney = document.getElementById('storyJourney');
+      const muteToggle = document.getElementById('muteToggle');
+      const iconSoundOn = document.getElementById('iconSoundOn');
+      const iconSoundOff = document.getElementById('iconSoundOff');
+      const chibiStageWrap = document.getElementById('chibiStageWrap');
+      const chibiBunnyShift = document.getElementById('chibiBunnyShift');
+      const chibiBearShift = document.getElementById('chibiBearShift');
+      const wandArm = document.getElementById('wandArm');
+      const messageCards = Array.from(document.querySelectorAll('.message-card'));
+      const finaleSection = document.getElementById('finaleSection');
+      const replayBtn = document.getElementById('replayBtn');
+
+      const surpriseUrl = window.location.href.split('?')[0] + '?surprise=true';
+
+      function renderQRCode() {
+        qrcodeContainer.innerHTML = '';
+        if (typeof window.QRCode === 'function') {
+          new window.QRCode(qrcodeContainer, {
+            text: surpriseUrl,
+            width: 164,
+            height: 164,
+            colorDark: '#1a0b2e',
+            colorLight: '#fff5f7',
+            correctLevel: window.QRCode.CorrectLevel.H
+          });
+        } else {
+          const msg = document.createElement('div');
+          msg.className = 'qr-fallback';
+          msg.textContent = 'QR ready when online — tap Preview Surprise below ❤️';
+          qrcodeContainer.appendChild(msg);
+        }
+      }
+
+      function updateMuteButtonUI() {
+        const muted = musicEngine.getMuted();
+        muteToggle.classList.toggle('muted', muted);
+        iconSoundOn.classList.toggle('hidden', muted);
+        iconSoundOff.classList.toggle('hidden', !muted);
+        muteToggle.setAttribute('aria-label', muted ? 'Unmute background music' : 'Mute background music');
+      }
+
+      function triggerWandMagicBurst() {
+        wandArm.classList.remove('casting');
+        void wandArm.offsetWidth; // reflow to restart CSS animation
+        wandArm.classList.add('casting');
+
+        const stageRect = chibiStageWrap.getBoundingClientRect();
+        const wandX = stageRect.left + stageRect.width * 0.78;
+        const wandY = stageRect.top + stageRect.height * 0.42;
+        spawnWandBurst(wandX, wandY, 16);
+      }
+
+      function enterSurpriseMode(pushUrl = false) {
+        qrLandingScreen.classList.add('hidden');
+        surpriseScreen.classList.remove('hidden');
+
+        if (pushUrl && window.history && window.history.pushState) {
+          try {
+            window.history.pushState({ surprise: true }, '', '?surprise=true');
+          } catch (_) {
+            // Ignore in restricted file:// contexts
+          }
+        }
+
+        // Reset to Step 1 Cover
+        giftCover.classList.remove('hidden', 'fade-away');
+        storyJourney.classList.remove('active');
+        muteToggle.classList.add('hidden');
+        finalePetalShower = false;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function revealStory() {
+        const rect = openHeartBtn.getBoundingClientRect();
+        spawnWandBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+
+        musicEngine.start();
+        updateMuteButtonUI();
+        muteToggle.classList.remove('hidden');
+
+        giftCover.classList.add('fade-away');
+        storyJourney.classList.add('active');
+
+        window.setTimeout(() => {
+          giftCover.classList.add('hidden');
+        }, 900);
+      }
+
+      // Copy Link Action
+      copyLinkBtn.addEventListener('click', async () => {
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(surpriseUrl);
+            copied = true;
+          } catch (_) {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = surpriseUrl;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            copied = document.execCommand('copy');
+          } catch (_) {
+            copied = false;
+          }
+          document.body.removeChild(tempInput);
+        }
+
+        copyLinkBtn.classList.add('copied');
+        copyLinkLabel.textContent = copied ? 'Link Copied! ✨' : 'Ready to Share! ✨';
+        window.setTimeout(() => {
+          copyLinkBtn.classList.remove('copied');
+          copyLinkLabel.textContent = 'Copy Link';
+        }, 2200);
+      });
+
+      previewBtn.addEventListener('click', () => {
+        enterSurpriseMode(true);
+      });
+
+      openHeartBtn.addEventListener('click', revealStory);
+
+      muteToggle.addEventListener('click', () => {
+        musicEngine.toggleMute();
+        updateMuteButtonUI();
+      });
+
+      // ============================================================
+      // 4. SCROLL-TRIGGERED MESSAGE REVEALS & CHIBI PARALLAX
+      // ============================================================
+      const revealedCards = new Set();
+
+      const cardObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const card = entry.target;
+              card.classList.add('visible');
+              if (!revealedCards.has(card)) {
+                revealedCards.add(card);
+                triggerWandMagicBurst();
+              }
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+
+      messageCards.forEach((card) => cardObserver.observe(card));
+
+      const finaleObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              finaleSection.classList.add('visible');
+              chibiStageWrap.classList.add('docked-hidden');
+              if (!finalePetalShower) {
+                finalePetalShower = true;
+                spawnWandBurst(width * 0.5, height * 0.35, 32);
+              }
+            } else {
+              chibiStageWrap.classList.remove('docked-hidden');
+              finalePetalShower = false;
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      finaleObserver.observe(finaleSection);
+
+      // Subtle scroll-linked movement of chibi companions toward each other
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (surpriseScreen.classList.contains('hidden')) return;
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          const shift = progress * 16;
+          chibiBunnyShift.style.transform = `translateX(${shift}px)`;
+          chibiBearShift.style.transform = `translateX(${-shift}px)`;
+        },
+        { passive: true }
+      );
+
+      // Replay Surprise Button
+      replayBtn.addEventListener('click', () => {
+        finalePetalShower = false;
+        revealedCards.clear();
+        messageCards.forEach((card) => card.classList.remove('visible'));
+        finaleSection.classList.remove('visible');
+        chibiStageWrap.classList.remove('docked-hidden');
+        chibiBunnyShift.style.transform = '';
+        chibiBearShift.style.transform = '';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.setTimeout(() => {
+          musicEngine.stop();
+          giftCover.classList.remove('hidden', 'fade-away');
+          storyJourney.classList.remove('active');
+          muteToggle.classList.add('hidden');
+        }, 480);
+      });
+
+      // Handle Browser Back Navigation cleanly
+      window.addEventListener('popstate', () => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('surprise') === 'true') {
+          enterSurpriseMode(false);
+        } else {
+          musicEngine.stop();
+          finalePetalShower = false;
+          surpriseScreen.classList.add('hidden');
+          qrLandingScreen.classList.remove('hidden');
+          renderQRCode();
+        }
+      });
+
+      // Initial Boot Check
+      const initialParams = new URLSearchParams(window.location.search);
+      if (initialParams.get('surprise') === 'true') {
+        enterSurpriseMode(false);
+      } else {
+        renderQRCode();
+      }
+    })();
+  </script>
+</body>
+</html>
